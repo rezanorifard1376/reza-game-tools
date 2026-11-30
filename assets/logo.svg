@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Reza Game Tools Logo</title>
+  <desc id="desc">A red and black gaming crest with a crowned game controller and RGT initials.</desc>
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5555"/><stop offset=".48" stop-color="#ed101c"/><stop offset="1" stop-color="#8d0010"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9299a4"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M256 33 292 69 345 54 365 103 421 115 412 172 463 207 438 259 461 312 414 349 407 408 350 420 317 472 256 455 195 472 162 420 105 408 98 349 51 312 74 259 49 207 100 172 91 115 147 103 167 54 220 69Z" fill="#09090c" stroke="url(#red)" stroke-width="15"/>
+  <path d="M256 54 284 92 333 81 349 126 397 138 386 185 430 214 409 259 430 304 388 334 380 387 330 396 302 440 256 425 210 440 182 396 132 387 124 334 82 304 103 259 82 214 126 185 115 138 163 126 179 81 228 92Z" fill="none" stroke="#69000b" stroke-width="5"/>
+  <!-- crown -->
+  <path d="m166 116 19-54 44 31 27-48 27 48 44-31 19 54-27 21H193Z" fill="url(#red)" stroke="#ffd36b" stroke-width="7" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M188 143h136l-13 22H201Z" fill="#f7c55a"/>
+  <circle cx="185" cy="61" r="8" fill="#ffe6a1"/><circle cx="256" cy="45" r="8" fill="#ffe6a1"/><circle cx="327" cy="61" r="8" fill="#ffe6a1"/>
+  <!-- gamepad -->
+  <path d="M130 221c8-32 31-49 63-45l48 7h30l48-7c32-4 55 13 63 45l18 75c8 34-23 58-52 40l-47-31h-90l-47 31c-29 18-60-6-52-40Z" fill="#17191f" stroke="url(#metal)" stroke-width="10"/>
+  <path d="M146 239c7-21 22-31 45-28l51 7h28l51-7c23-3 38 7 45 28" fill="none" stroke="#4b525f" stroke-width="7"/>
+  <path d="M183 258v56m-28-28h56" stroke="#f2f4f7" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="331" cy="257" r="10" fill="#ff2736"/><circle cx="358" cy="281" r="10" fill="#f5f5f5"/><circle cx="304" cy="281" r="10" fill="#f5f5f5"/><circle cx="331" cy="305" r="10" fill="#ff2736"/>
+  <path d="M211 363h90l-15 33h-60Z" fill="#08090c" stroke="#f52935" stroke-width="5"/>
+  <text x="256" y="390" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-size="29" font-weight="900" letter-spacing="3">RGT</text>
+  <path d="M138 421h236l-22 28H160Z" fill="url(#red)" stroke="#ff7373" stroke-width="3"/>
+  <text x="256" y="441" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-size="21" font-weight="900" letter-spacing="1">GAME TOOLS</text>
+</svg>

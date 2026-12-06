@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111e">
+  <title>رها | دستیار هوشمند ویندوز</title>
+  <style>
+    :root{--bg:#060b14;--panel:rgba(12,22,38,.88);--panel2:rgba(13,30,50,.92);--cyan:#31e7ff;--pink:#fa4fd8;--purple:#8c68ff;--text:#eaf7ff;--muted:#89a2b9;--line:rgba(91,210,255,.19);--green:#4fe0a1;--red:#ff6b85}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Tahoma,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 18% 0%,#172b54 0%,transparent 34%),radial-gradient(ellipse at 90% 90%,#35123f 0%,transparent 37%),var(--bg);overflow:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(63,207,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(63,207,255,.18) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .shell{height:100%;max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-rows:auto 1fr;gap:14px;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(6,15,28,.76);backdrop-filter:blur(16px);box-shadow:0 10px 40px #0005}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple) 55%,var(--pink));color:#07111e;font-weight:900;font-size:21px;box-shadow:0 0 24px #31e7ff55}.brand h1{font-size:19px;margin:0 0 4px}.brand p{margin:0;color:var(--muted);font-size:11px}.head-actions{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:#bcecff;font-size:11px;background:#0a1b2b}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-left:7px}.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:#0b1b2d;color:#c9f3ff;cursor:pointer;font-size:16px}.icon-btn:hover{border-color:var(--cyan);box-shadow:0 0 16px #31e7ff33}
+    main{min-height:0;display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:14px}
+    .avatar-panel,.chat-panel{min-height:0;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:0 18px 55px #0006;overflow:hidden}
+    .avatar-panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:#081324;isolation:isolate}.avatar-panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07101c33 0%,#08101f15 45%,#07111ef2 100%)}
+    .avatar-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 36%;filter:saturate(1.05) contrast(1.03)}
+    .avatar-top{display:flex;justify-content:space-between;align-items:center;padding:18px;z-index:2}.online{background:#082c2a;border:1px solid #45e8b866;color:#77f2c4;border-radius:30px;padding:7px 11px;font-size:11px}.voice-label{font-size:11px;color:#b9dfff;text-shadow:0 1px 5px #000}
+    .avatar-footer{padding:18px 22px 24px;z-index:2}.assistant-name{font-size:30px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 15px #000}.assistant-sub{color:#b6d5e9;font-size:12px;margin-top:5px}.wave{display:flex;align-items:center;gap:4px;height:26px;margin-top:14px}.wave i{height:7px;width:4px;border-radius:8px;background:linear-gradient(var(--cyan),var(--pink));opacity:.8}.speaking .wave i{animation:wave .55s ease-in-out infinite alternate}.wave i:nth-child(2n){animation-delay:.12s}.wave i:nth-child(3n){animation-delay:.24s}@keyframes wave{to{height:24px;opacity:1}}
+    .mouth{position:absolute;z-index:1;top:47.1%;left:50.5%;width:13%;height:2%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#43142a 0%,#8c2c50 52%,#cf6c8c 70%,transparent 72%);opacity:.0;pointer-events:none}.speaking .mouth{opacity:.82;animation:lips .2s ease-in-out infinite alternate}@keyframes lips{from{transform:translate(-50%,-50%) scaleY(.55)}to{transform:translate(-50%,-50%) scaleY(2.2)}}
+    .chat-panel{display:flex;flex-direction:column}.chat-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.chat-head h2{font-size:15px;margin:0}.chat-head span{font-size:11px;color:var(--muted)}.messages{flex:1;min-height:0;overflow:auto;padding:18px 18px 10px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}.welcome{padding:17px;border-radius:16px;border:1px solid #36dff533;background:linear-gradient(135deg,#102a42aa,#24133488);color:#d8f6ff;line-height:1.9;font-size:13px}.welcome b{color:#fff}.msg{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.9;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 5px 16px #0003}.msg.user{align-self:flex-start;border:1px solid #6f65ff55;background:linear-gradient(135deg,#28234b,#1a2340);border-top-left-radius:4px}.msg.assistant{align-self:flex-end;border:1px solid #36dff533;background:linear-gradient(135deg,#0d2b3b,#102338);border-top-right-radius:4px}.msg.error{border-color:#ff6b8566;background:#351b2a}.msg small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.approval{margin:2px 0;align-self:stretch;border:1px solid #ffbd5b77;border-radius:16px;background:linear-gradient(135deg,#392a1b,#1d2434);padding:14px}.approval strong{font-size:13px;color:#ffd69a}.approval pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 Tahoma,sans-serif;color:#f5e8d4;max-height:180px;overflow:auto;margin:8px 0}.approval .hint{font-size:11px;color:#d5c0a0;line-height:1.7}.approval-actions{display:flex;gap:8px;margin-top:10px}.btn{border:0;border-radius:11px;padding:10px 15px;font-family:inherit;font-weight:bold;cursor:pointer}.approve{background:linear-gradient(120deg,#27dca0,#0da977);color:#041e17}.deny{background:#492334;color:#ffc3ce;border:1px solid #ff718677}.typing{align-self:flex-end;color:var(--cyan);font-size:11px;padding:0 8px;display:none}.typing.show{display:block}.composer{border-top:1px solid var(--line);padding:13px 15px 15px}.input-row{display:flex;gap:8px;align-items:flex-end}.text-input{flex:1;min-height:48px;max-height:130px;resize:vertical;border:1px solid #2b5069;border-radius:14px;background:#071522;color:white;padding:13px;font:13px Tahoma;outline:none}.text-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #31e7ff16}.send-btn,.mic-btn{height:48px;min-width:50px;border-radius:14px;border:1px solid #38dff766;background:linear-gradient(135deg,#12354a,#251a46);color:#eaffff;font-size:18px;cursor:pointer}.send-btn{background:linear-gradient(120deg,#1dc9db,#7d4be7);color:#06121e;border:0;font-size:14px;font-weight:bold;padding:0 18px}.mic-btn.active{background:linear-gradient(120deg,#ff4f8d,#9c398b);box-shadow:0 0 22px #fb4f9d66}.mic-btn:disabled{opacity:.45;cursor:not-allowed}.composer-note{font-size:10px;color:#7995aa;margin:9px 5px 0;line-height:1.7}
+    .modal-backdrop{display:none;position:fixed;inset:0;z-index:20;background:#02050bcc;backdrop-filter:blur(8px);place-items:center;padding:20px}.modal-backdrop.open{display:grid}.modal{width:min(480px,100%);background:#0d1b2b;border:1px solid #43dcff55;border-radius:20px;padding:22px;box-shadow:0 20px 70px #000b}.modal h3{margin:0 0 7px}.modal p{color:#9bb6cb;font-size:12px;line-height:1.8;margin:0 0 16px}.field{display:block;font-size:12px;color:#bfeeff;margin:12px 0 6px}.control{width:100%;border:1px solid #2b5069;border-radius:10px;padding:11px;background:#071522;color:white;font:13px Tahoma;direction:ltr}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.secondary{background:#12283a;color:#cdefff;border:1px solid #38566e}.primary{background:linear-gradient(120deg,#20c9dc,#7855ef);color:#05121c}.tiny{font-size:10px;color:#7895aa;margin-top:12px;line-height:1.8}.link{color:#6be8ff;text-decoration:none}
+    @media(max-width:900px){body{overflow:auto}.shell{min-height:100%;height:auto}.shell main{grid-template-columns:1fr;grid-template-rows:330px minmax(530px,1fr)}.avatar-panel{min-height:330px}.chat-panel{min-height:530px}}
+    @media(max-width:520px){.shell{padding:8px;gap:8px}header{padding:9px}.brand h1{font-size:16px}.pill{display:none}.shell main{grid-template-rows:260px minmax(540px,1fr)}.assistant-name{font-size:24px}.avatar-panel{min-height:260px}.chat-panel{min-height:540px}.msg{max-width:95%}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="logo">R</div><div><h1>رها | دستیار هوشمند</h1><p>کنترل و عیب‌یابی ویندوز با گفت‌وگوی فارسی</p></div></div>
+      <div class="head-actions"><div class="pill"><i class="led" id="led"></i><span id="connectionText">در حال اتصال...</span></div><button class="icon-btn" id="settingsBtn" title="تنظیمات">⚙</button></div>
+    </header>
+    <main>
+      <section class="avatar-panel" id="avatarPanel">
+        <img class="avatar-image" src="/assets/raha-android.png" alt="ربات هوشمند رها">
+        <div class="mouth"></div>
+        <div class="avatar-top"><span class="online">● آمادهٔ گفت‌وگو</span><span class="voice-label">FA / DILARA NEURAL</span></div>
+        <div class="avatar-footer"><div class="assistant-name">رها <span style="color:var(--cyan)">AI</span></div><div class="assistant-sub" id="stateLabel">منتظرم دستور بدی...</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </section>
+      <section class="chat-panel">
+        <div class="chat-head"><div><h2>گفت‌وگو با رها</h2><span>دستور بده؛ رها بررسی می‌کند و نتیجه را گزارش می‌دهد.</span></div><button class="icon-btn" id="clearBtn" title="گفت‌وگوی تازه">↻</button></div>
+        <div class="messages" id="messages"><div class="welcome"><b>سلام! من رها هستم.</b><br>می‌تونی با صدای فارسی یا تایپ به من دستور بدی. مثلاً بگو: «مشکل فایل تنظیمات گیم‌لوپ رو پیدا کن و راه‌حل بده.»<br><br>برای خواندن فایل‌ها، تغییر تنظیمات، باز کردن برنامه‌ها و اجرای PowerShell، قبل از اقدام حساس ازت اجازه می‌گیرم. هیچ تغییری را بدون نتیجهٔ واقعی، انجام‌شده اعلام نمی‌کنم.</div></div>
+        <div class="typing" id="typing">رها داره بررسی می‌کنه...</div>
+        <div class="composer"><div class="input-row"><textarea class="text-input" id="messageInput" rows="1" placeholder="دستورت رو بنویس یا روی میکروفون بزن..."></textarea><button class="mic-btn" id="micBtn" title="صحبت کن">🎙</button><button class="send-btn" id="sendBtn">ارسال</button></div><div class="composer-note" id="micNote">میکروفون فارسی با تشخیص گفتار مرورگر فعال می‌شود. برای کار با صدا، Chrome یا Edge را باز نگه دار.</div></div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="settingsModal"><div class="modal"><h3>تنظیمات رها</h3><p>کلید API فقط روی همین کامپیوتر و در پوشهٔ AppData ذخیره می‌شود؛ داخل پروژه یا GitHub قرار نمی‌گیرد. استفاده از API ممکن است هزینه داشته باشد.</p><label class="field" for="apiKey">OpenAI API Key</label><input class="control" id="apiKey" type="password" placeholder="sk-..." autocomplete="off"><label class="field" for="modelSelect">مدل هوش مصنوعی</label><select class="control" id="modelSelect"><option value="gpt-6.2-sol">GPT-6.2 Sol (پیشنهادی)</option><option value="gpt-6.2-astra">GPT-6.2 Astra (قوی‌تر)</option><option value="gpt-6.1-sol">GPT-6.1 Sol</option><option value="gpt-6-luna">GPT-6 Luna (اقتصادی)</option></select><div class="tiny" id="settingsInfo">برای دریافت کلید: <a class="link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">ساخت کلید API</a> · اعتبار API با اشتراک ChatGPT یکی نیست.</div><div class="modal-actions"><button class="btn secondary" id="closeSettings">بستن</button><button class="btn primary" id="saveSettings">ذخیره تنظیمات</button></div></div></div>
+  <audio id="voicePlayer" hidden></audio>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const messages = $('messages'), input = $('messageInput'), typing = $('typing'), avatar = $('avatarPanel'), stateLabel = $('stateLabel');
+    let busy = false, recognition = null, isListening = false, currentAudioUrl = null;
+
+    function setState(text, speaking=false){ stateLabel.textContent=text; avatar.classList.toggle('speaking',speaking); }
+    function scrollBottom(){ messages.scrollTop=messages.scrollHeight; }
+    function addMessage(text, who='assistant', error=false){
+      const el=document.createElement('div'); el.className='msg '+who+(error?' error':'');
+      const tag=document.createElement('small'); tag.textContent=who==='user'?'تو':'رها'; el.appendChild(tag);
+      const body=document.createElement('div'); body.textContent=text; el.appendChild(body); messages.appendChild(el); scrollBottom(); return el;
+    }
+    function setBusy(v){ busy=v; typing.classList.toggle('show',v); $('sendBtn').disabled=v; input.disabled=v; $('micBtn').disabled=v; if(v)setState('در حال بررسی درخواست...'); else if(!isListening)setState('منتظرم دستور بدی...'); }
+    async function api(url, data){
+      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      let json={}; try{json=await res.json()}catch{}
+      if(!res.ok) throw new Error(json.detail || 'ارتباط با برنامه ناموفق بود.');
+      return json;
+    }
+    async function speak(text){
+      if(!text)return;
+      try{
+        const res=await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+        if(!res.ok) throw new Error('TTS unavailable');
+        const blob=await res.blob(); if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl); currentAudioUrl=URL.createObjectURL(blob);
+        const player=$('voicePlayer'); player.src=currentAudioUrl; setState('رها داره صحبت می‌کنه...',true); await player.play();
+        player.onended=()=>{setState('منتظرم دستور بدی...');};
+      }catch(e){
+        const synth=window.speechSynthesis;
+        if(synth&&synthUtterance(text)){setState('رها داره صحبت می‌کنه...',true);}else setState('منتظرم دستور بدی...');
+      }
+    }
+    function synthUtterance(text){
+      if(!window.speechSynthesis)return false;
+      const u=new SpeechSynthesisUtterance(text); u.lang='fa-IR'; u.rate=1; u.onend=()=>setState('منتظرم دستور بدی...'); speechSynthesis.speak(u); return true;
+    }
+    function showApproval(pending){
+      const card=document.createElement('div'); card.className='approval';
+      const title=document.createElement('strong'); title.textContent='اجازهٔ انجام این اقدام رو می‌دی؟'; card.appendChild(title);
+      const pre=document.createElement('pre'); pre.textContent=pending.summary || 'اقدام حساس'; card.appendChild(pre);
+      const hint=document.createElement('div'); hint.className='hint'; hint.textContent='با تأیید تو اجرا می‌شود. اگر رد کنی، هیچ تغییری انجام نمی‌دهم.'; card.appendChild(hint);
+      const actions=document.createElement('div'); actions.className='approval-actions';
+      const yes=document.createElement('button'); yes.className='btn approve'; yes.textContent='تأیید و اجرا';
+      const no=document.createElement('button'); no.className='btn deny'; no.textContent='رد کردن';
+      yes.onclick=()=>resolveApproval(pending.id,true,card,yes,no); no.onclick=()=>resolveApproval(pending.id,false,card,yes,no);
+      actions.append(yes,no); card.appendChild(actions); messages.appendChild(card); scrollBottom();
+    }
+    async function resolveApproval(id,approved,card,yes,no){
+      yes.disabled=no.disabled=true; yes.textContent=approved?'در حال اجرا...':'تأیید شد';
+      setBusy(true);
+      try{const result=await api(approved?'/api/approve':'/api/deny',{action_id:id}); card.remove(); await handleResult(result);}
+      catch(e){addMessage(e.message,'assistant',true);}
+      finally{setBusy(false);}
+    }
+    async function handleResult(result){
+      if(result.pending){
+        const text='برای ادامه، یک اقدام حساس نیاز به اجازهٔ تو داره.'; addMessage(text); showApproval(result.pending); await speak(text); return;
+      }
+      if(result.reply){addMessage(result.reply); await speak(result.reply);}
+    }
+    async function sendMessage(text){
+      const value=(text||'').trim(); if(!value||busy)return;
+      addMessage(value,'user'); input.value=''; setBusy(true);
+      try{const result=await api('/api/chat',{text:value}); await handleResult(result);}
+      catch(e){addMessage(e.message,'assistant',true); await speak('متأسفم، نتونستم درخواست رو انجام بدم. '+e.message);}
+      finally{setBusy(false);}
+    }
+    $('sendBtn').addEventListener('click',()=>sendMessage(input.value));
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage(input.value);}});
+    $('settingsBtn').onclick=async()=>{ $('settingsModal').classList.add('open'); try{const s=await fetch('/api/settings').then(r=>r.json());$('modelSelect').value=s.model||'gpt-6.2-sol';$('settingsInfo').innerHTML='وضعیت: '+(s.configured?'کلید ذخیره شده ('+s.masked_key+')':'هنوز کلیدی ثبت نشده')+'<br>محل ذخیره: '+s.config_path+'<br>کلید API از <a class="link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">اینجا</a> ساخته می‌شود.';}catch{}}
+    $('closeSettings').onclick=()=> $('settingsModal').classList.remove('open');
+    $('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.remove('open');});
+    $('saveSettings').onclick=async()=>{const key=$('apiKey').value.trim();try{await api('/api/settings',{api_key:key,model:$('modelSelect').value});$('apiKey').value='';$('settingsInfo').textContent='تنظیمات ذخیره شد. کلید فقط روی همین کامپیوتر نگه‌داری می‌شود.';$('connectionText').textContent='آماده';$('led').style.background='var(--green)';}catch(e){$('settingsInfo').textContent=e.message;}};
+    $('clearBtn').onclick=async()=>{if(busy)return;try{await api('/api/reset',{});}catch{}messages.innerHTML='<div class="welcome"><b>گفت‌وگوی تازه شروع شد.</b><br>دستور بعدی رو بگو.</div>';};
+    async function health(){try{const h=await fetch('/api/health').then(r=>r.json());$('connectionText').textContent=h.configured?'هوش مصنوعی آماده':'کلید API لازم است';$('led').style.background=h.configured?'var(--green)':'#ffbd5b';$('led').style.boxShadow=h.configured?'0 0 10px var(--green)':'0 0 10px #ffbd5b';}catch{$('connectionText').textContent='سرور قطع است';$('led').style.background='var(--red)';}}
+    health();
+
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){
+      recognition=new SR(); recognition.lang='fa-IR'; recognition.interimResults=false; recognition.maxAlternatives=1; recognition.continuous=false;
+      recognition.onstart=()=>{isListening=true;$('micBtn').classList.add('active');$('micBtn').textContent='■';$('micNote').textContent='دارم گوش می‌دم؛ بعد از تمام شدن جمله، خودکار ارسال می‌کنم.';setState('دارم به حرفت گوش می‌دم...');};
+      recognition.onresult=e=>{const transcript=e.results?.[0]?.[0]?.transcript||''; if(transcript)sendMessage(transcript);};
+      recognition.onerror=e=>{$('micNote').textContent='تشخیص صدا خطا داد ('+e.error+'). می‌تونی از کادر نوشتن استفاده کنی.';};
+      recognition.onend=()=>{isListening=false;$('micBtn').classList.remove('active');$('micBtn').textContent='🎙';if(!busy)setState('منتظرم دستور بدی...');};
+      $('micBtn').onclick=()=>{if(isListening){recognition.stop();}else{try{recognition.start();}catch(e){$('micNote').textContent='میکروفون در دسترس نیست یا مرورگر اجازه نداده است.';}}};
+    }else{$('micBtn').disabled=true;$('micNote').textContent='مرورگرت تشخیص گفتار را پشتیبانی نمی‌کند؛ برای صدا از Chrome یا Edge استفاده کن. فعلاً می‌توانی تایپ کنی.';}
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08172a"/><stop offset=".55" stop-color="#17234a"/><stop offset="1" stop-color="#35133e"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#31e7ff" stop-opacity=".55"/><stop offset="1" stop-color="#31e7ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#07111e"/><stop offset=".5" stop-color="#273b5b"/><stop offset="1" stop-color="#09101c"/></linearGradient>
+ <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#f4d8d1"/><stop offset=".62" stop-color="#b2b8c5"/><stop offset="1" stop-color="#53657c"/></linearGradient>
+ <linearGradient id="armor" x2="1" y2="1"><stop stop-color="#1b526d"/><stop offset=".5" stop-color="#17263d"/><stop offset="1" stop-color="#4a205c"/></linearGradient>
+ <linearGradient id="cyan" x2="1"><stop stop-color="#31e7ff"/><stop offset="1" stop-color="#a56bff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="640" height="800" fill="url(#bg)"/>
+<circle cx="320" cy="320" r="290" fill="url(#halo)"/>
+<g opacity=".18" stroke="#31e7ff" fill="none"><path d="M0 130H640M0 230H640M0 330H640M0 430H640M0 530H640M80 0V800M180 0V800M280 0V800M380 0V800M480 0V800M580 0V800" /></g>
+<circle cx="320" cy="330" r="220" fill="none" stroke="#31e7ff" stroke-width="2" opacity=".3"/>
+<circle cx="320" cy="330" r="236" fill="none" stroke="#f64fd8" stroke-width="2" stroke-dasharray="18 18" opacity=".4"/>
+<!-- shoulders and chest -->
+<path d="M83 800Q94 640 176 584Q232 545 320 545Q408 545 464 584Q546 640 557 800Z" fill="url(#armor)" stroke="#31e7ff" stroke-width="4"/>
+<path d="M178 612L238 570L320 602L402 570L462 612L425 800H215Z" fill="#101d32" stroke="#6b80a8" stroke-width="3"/>
+<path d="M241 584L320 620L399 584L380 800H260Z" fill="#132d46" stroke="#31e7ff" stroke-width="2"/>
+<path d="M320 624V780" stroke="#31e7ff" stroke-width="5" opacity=".8"/>
+<path d="M177 666L227 641M463 666L413 641" stroke="#fa4fd8" stroke-width="5"/>
+<path d="M124 705L191 685M516 705L449 685" stroke="#31e7ff" stroke-width="4"/>
+<g fill="#31e7ff"><circle cx="159" cy="686" r="6"/><circle cx="481" cy="686" r="6"/><circle cx="320" cy="710" r="7"/></g>
+<!-- neck -->
+<path d="M270 493H370V589Q320 634 270 589Z" fill="url(#face)" stroke="#8998b5" stroke-width="3"/>
+<path d="M271 548L320 581L369 548" stroke="#31e7ff" stroke-width="5" fill="none"/>
+<!-- hair back -->
+<path d="M168 324Q155 130 320 110Q486 130 472 338L504 568Q454 616 411 537L394 312L249 305L222 548Q177 620 131 560Z" fill="url(#hair)" stroke="#293d66" stroke-width="5"/>
+<!-- face -->
+<path d="M218 270Q226 177 320 170Q414 177 422 270L405 416Q386 503 320 525Q254 503 235 416Z" fill="url(#face)" stroke="#8ab0c2" stroke-width="3"/>
+<!-- forehead hair fringe -->
+<path d="M205 292Q188 180 277 133Q373 102 437 194Q462 230 440 302Q411 261 389 238Q356 268 317 259Q272 252 241 300L219 350Z" fill="url(#hair)" stroke="#253b60" stroke-width="4"/>
+<path d="M240 290Q268 232 312 226Q354 246 388 219" stroke="#31e7ff" stroke-width="3" fill="none" opacity=".7"/>
+<!-- ear modules -->
+<path d="M224 332Q180 313 190 380Q199 422 235 411Z" fill="#344761" stroke="#31e7ff" stroke-width="4"/>
+<path d="M416 332Q460 313 450 380Q441 422 405 411Z" fill="#344761" stroke="#31e7ff" stroke-width="4"/>
+<circle cx="205" cy="369" r="13" fill="#31e7ff"/><circle cx="435" cy="369" r="13" fill="#fa4fd8"/>
+<!-- eyes -->
+<path d="M245 347Q275 318 303 348Q277 378 245 347Z" fill="#182a43"/><path d="M337 348Q365 318 395 347Q365 378 337 348Z" fill="#182a43"/>
+<ellipse cx="276" cy="348" rx="8" ry="15" fill="#31e7ff"/><ellipse cx="366" cy="348" rx="8" ry="15" fill="#31e7ff"/>
+<circle cx="278" cy="345" r="4" fill="white"/><circle cx="368" cy="345" r="4" fill="white"/>
+<path d="M240 327Q276 308 307 328M333 328Q366 308 400 327" stroke="#273650" stroke-width="8" fill="none" stroke-linecap="round"/>
+<!-- nose and mouth -->
+<path d="M320 354L310 400L326 405" stroke="#798a9f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M289 438Q320 455 351 438Q321 470 289 438Z" fill="#622c4a" stroke="#f3a5bd" stroke-width="3"/>
+<path d="M299 442Q320 447 341 442" stroke="#fff0f3" stroke-width="2"/>
+<!-- face interface lines -->
+<path d="M236 391L260 400M404 391L380 400" stroke="#31e7ff" stroke-width="3"/>
+<path d="M233 434L250 451M407 434L390 451" stroke="#fa4fd8" stroke-width="3"/>
+<!-- forehead jewel -->
+<path d="M320 190L336 213L320 237L304 213Z" fill="#31e7ff" stroke="#e4ffff" stroke-width="2"/>
+<circle cx="320" cy="213" r="6" fill="white"/>
+<!-- headband -->
+<path d="M217 254Q320 193 423 254" stroke="url(#cyan)" stroke-width="7" fill="none"/>
+<!-- shoulder glyphs -->
+<path d="M112 747L166 715L201 751L150 785ZM528 747L474 715L439 751L490 785Z" fill="#0b1425" stroke="#31e7ff" stroke-width="3"/>
+<g fill="#31e7ff" opacity=".9"><circle cx="145" cy="749" r="5"/><circle cx="495" cy="749" r="5"/></g>
+<text x="320" y="774" text-anchor="middle" fill="#d9faff" font-size="21" font-family="Segoe UI, sans-serif" letter-spacing="8">RAHA AI</text>
+</svg>

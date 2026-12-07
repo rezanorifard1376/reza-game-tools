@@ -9,6 +9,7 @@ set "POWER_FILE=%BACKUP_DIR%\PreviousPowerPlan.txt"
 set "GPU_BACKUP=%BACKUP_DIR%\PreviousGpuPreferences.reg"
 set "GPU_WAS_MISSING=%BACKUP_DIR%\GpuPreferencesDidNotExist.txt"
 set "TARGETS=%BACKUP_DIR%\GameLoopGpuTargets.txt"
+set "GPU_SAFE=1"
 
 if not exist "%BACKUP_DIR%" md "%BACKUP_DIR%" >nul 2>&1
 
@@ -37,20 +38,28 @@ if errorlevel 1 goto APPLY
 
 :APPLY
 cls
-echo [1/4] Saving current Windows power plan...
-for /f "tokens=4" %%G in ('powercfg /getactivescheme 2^>nul') do set "OLD_PLAN=%%G"
-if defined OLD_PLAN echo !OLD_PLAN!>"%POWER_FILE%"
-
-echo [2/4] Backing up existing Windows GPU preferences...
-reg query "%GPU_KEY%" >nul 2>&1
-if not errorlevel 1 (
-  if exist "%GPU_BACKUP%" del "%GPU_BACKUP%" >nul 2>&1
-  reg export "%GPU_KEY%" "%GPU_BACKUP%" /y >nul 2>&1
-  if errorlevel 1 echo WARNING: GPU preference backup could not be exported.
-  if exist "%GPU_WAS_MISSING%" del "%GPU_WAS_MISSING%" >nul 2>&1
+echo [1/4] Saving the original Windows power plan (only on first run)...
+if not exist "%POWER_FILE%" (
+  for /f "tokens=4" %%G in ('powercfg /getactivescheme 2^>nul') do set "OLD_PLAN=%%G"
+  if defined OLD_PLAN echo !OLD_PLAN!>"%POWER_FILE%"
 ) else (
-  echo This key did not exist before this tool.>"%GPU_WAS_MISSING%"
-  if exist "%GPU_BACKUP%" del "%GPU_BACKUP%" >nul 2>&1
+  echo Existing backup found; keeping the original power plan backup.
+)
+
+echo [2/4] Backing up original Windows GPU preferences (only on first run)...
+if not exist "%GPU_BACKUP%" if not exist "%GPU_WAS_MISSING%" (
+  reg query "%GPU_KEY%" >nul 2>&1
+  if not errorlevel 1 (
+    reg export "%GPU_KEY%" "%GPU_BACKUP%" /y >nul 2>&1
+    if errorlevel 1 (
+      echo WARNING: GPU preference backup failed. GPU preferences will not be changed.
+      set "GPU_SAFE=0"
+    )
+  ) else (
+    echo This key did not exist before this tool.>"%GPU_WAS_MISSING%"
+  )
+) else (
+  echo Existing GPU preference backup found; keeping the original backup.
 )
 if exist "%TARGETS%" del "%TARGETS%" >nul 2>&1
 
@@ -90,6 +99,7 @@ pause
 goto MENU
 
 :SET_GPU
+if "%GPU_SAFE%"=="0" exit /b 0
 findstr /i /x /c:"%~1" "%TARGETS%" >nul 2>&1
 if errorlevel 1 (
   >>"%TARGETS%" echo %~1
@@ -132,8 +142,10 @@ if exist "%GPU_BACKUP%" (
   reg import "%GPU_BACKUP%" >nul 2>&1
   if errorlevel 1 (echo WARNING: Could not import the saved GPU preferences.) else echo Previous GPU preferences restored.
 ) else if exist "%GPU_WAS_MISSING%" (
-  reg delete "%GPU_KEY%" /f >nul 2>&1
-  echo The GPU preference key was created by this tool and has been removed.
+  if exist "%TARGETS%" (
+    for /f "usebackq delims=" %%P in ("%TARGETS%") do reg delete "%GPU_KEY%" /v "%%P" /f >nul 2>&1
+  )
+  echo This tool's GPU preference entries were removed; other GPU preferences were left alone.
 ) else (
   echo No saved GPU-preference backup was found; no registry change was made.
 )
